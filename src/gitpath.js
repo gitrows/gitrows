@@ -8,12 +8,12 @@ const GitPath={
 	},
 	_parsePath:(path)=>{
 		//@see: https://regex101.com/r/DwLNHW/11
-		const regex = /^(?:(?:(?:(?:@)([\w]+)\/)?(?:([\w-]+)?\/)([\w-\.]+)(?:(?:#)([\w-]+))?)|(?:\.))\/?([\w-\/.]*(?:\.([\w]{2,4}))|[\w\/]*)?(?:\/)?([\w]+)?/mg;
+		const regex = /^(?:(?:(?:(?:@)([\w]+)\/)?(?:([\w-]+(?:\.[\w-]+)*)?\/)([\w-\.]+)(?:[:#]([\w-]+))?)|(?:\.))\/?([\w-\/.]*(?:\.([\w]{2,4}))|[\w\/]*)?(?:\/)?([\w]+)?/mg;
 		return GitPath._execRegex(regex,path);
 	},
 	_parseUrl:(url)=>{
 		//@see https://regex101.com/r/S9zzb9/5
-		const regex = /https?:\/\/[\w\.]*(github|gitlab)[\w]*.com\/([\w-]+)\/([\w-\.]+)\/(?:(?:-\/)?(?:blob\/|raw\/)?([\w]+)\/)([\w\/\-\.]+\.([\w]+))/gm;
+		const regex = /https?:\/\/[\w\.]*(github|gitlab)[\w]*.com\/([\w-]+(?:\.[\w-]+)*)\/([\w-\.]+)\/(?:(?:-\/)?(?:blob\/|raw\/)?([\w]+)\/)([\w\/\-\.]+\.([\w]+))/gm;
 		return GitPath._execRegex(regex,url);
 	},
 	_execRegex:(regex,str)=>{
